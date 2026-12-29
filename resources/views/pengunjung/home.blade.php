@@ -132,7 +132,8 @@
         </a>
 
         <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse" data-bs-target="#menuNavbar">
+                data-bs-toggle="collapse"
+                data-bs-target="#menuNavbar">
             <span class="navbar-toggler-icon"></span>
         </button>
 
@@ -165,13 +166,15 @@
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ route('reservasi.create') }}">
+                    <a class="nav-link"
+                       href="{{ route('reservasi.create') }}">
                         Reservasi
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ route('reservasi.cek') }}">
+                    <a class="nav-link"
+                       href="{{ route('reservasi.cek') }}">
                         Cek Reservasi
                     </a>
                 </li>
@@ -189,7 +192,8 @@
                        placeholder="Cari informasi..."
                        required>
 
-                <button type="submit" class="btn btn-light btn-sm ms-2">
+                <button type="submit"
+                        class="btn btn-light btn-sm ms-2">
                     Cari
                 </button>
             </form>
@@ -203,6 +207,24 @@
         </div>
     </div>
 </nav>
+
+<!-- NOTIFIKASI LOGIN DAN LOGOUT -->
+@if(session('success'))
+    <div class="container mt-3">
+        <div class="alert alert-success alert-dismissible fade show"
+             role="alert">
+
+            {{ session('success') }}
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Tutup">
+            </button>
+
+        </div>
+    </div>
+@endif
 
 <!-- BERANDA -->
 <section class="hero" id="beranda">
@@ -285,7 +307,9 @@
                         <div class="info-box">
                             <h6>Profil Wisata</h6>
                             <p class="mb-0">
-                                Bukit Tirosoe merupakan salah satu destinasi wisata alam di Kabupaten Luwu Utara.
+                                Bukit Tirosoe merupakan salah satu
+                                destinasi wisata alam di Kabupaten
+                                Luwu Utara.
                             </p>
                         </div>
                     </div>
@@ -309,7 +333,9 @@
 <section class="py-5 bg-light" id="wahana">
     <div class="container">
 
-        <h2 class="section-title text-center">Wahana Wisata</h2>
+        <h2 class="section-title text-center">
+            Wahana Wisata
+        </h2>
 
         <div class="row g-4">
 
@@ -324,7 +350,9 @@
                         @endif
 
                         <div class="card-body">
+
                             <h5>{{ $item->nama_wahana }}</h5>
+
                             <p>{{ $item->deskripsi }}</p>
 
                             <p class="fw-bold text-success">
@@ -334,14 +362,16 @@
                             <span class="badge bg-success">
                                 {{ ucfirst($item->status) }}
                             </span>
-                        </div>
 
+                        </div>
                     </div>
                 </div>
 
             @empty
 
-                <p class="text-center">Belum ada informasi wahana.</p>
+                <p class="text-center">
+                    Belum ada informasi wahana.
+                </p>
 
             @endforelse
 
@@ -353,7 +383,9 @@
 <section class="py-5" id="fasilitas">
     <div class="container">
 
-        <h2 class="section-title text-center">Fasilitas Wisata</h2>
+        <h2 class="section-title text-center">
+            Fasilitas Wisata
+        </h2>
 
         <div class="row g-4">
 
@@ -368,20 +400,24 @@
                         @endif
 
                         <div class="card-body">
+
                             <h5>{{ $item->nama_fasilitas }}</h5>
+
                             <p>{{ $item->deskripsi }}</p>
 
                             <span class="badge bg-success">
                                 {{ ucfirst($item->status) }}
                             </span>
-                        </div>
 
+                        </div>
                     </div>
                 </div>
 
             @empty
 
-                <p class="text-center">Belum ada informasi fasilitas.</p>
+                <p class="text-center">
+                    Belum ada informasi fasilitas.
+                </p>
 
             @endforelse
 
@@ -393,7 +429,9 @@
 <section class="py-5 bg-light" id="camping">
     <div class="container">
 
-        <h2 class="section-title text-center">Area Camping</h2>
+        <h2 class="section-title text-center">
+            Area Camping
+        </h2>
 
         <div class="row g-4">
 
@@ -408,7 +446,9 @@
                         @endif
 
                         <div class="card-body">
+
                             <h5>{{ $item->nama_area }}</h5>
+
                             <p>{{ $item->deskripsi }}</p>
 
                             <p>
@@ -424,23 +464,30 @@
                             <span class="badge bg-success">
                                 {{ ucfirst($item->status) }}
                             </span>
-                        </div>
 
+                        </div>
                     </div>
                 </div>
 
             @empty
 
-                <p class="text-center">Belum ada informasi area camping.</p>
+                <p class="text-center">
+                    Belum ada informasi area camping.
+                </p>
 
             @endforelse
 
         </div>
 
         <div class="text-center mt-4">
-            <a href="{{ route('reservasi.create') }}" class="btn btn-green">
+
+            <a href="{{ route('reservasi.create') }}"
+               class="btn btn-green">
+
                 Pesan Camping Sekarang
+
             </a>
+
         </div>
 
     </div>
@@ -450,7 +497,9 @@
 <section class="py-5">
     <div class="container">
 
-        <h2 class="section-title text-center">Penyewaan Tenda</h2>
+        <h2 class="section-title text-center">
+            Penyewaan Tenda
+        </h2>
 
         <div class="row g-4">
 
@@ -465,7 +514,9 @@
                         @endif
 
                         <div class="card-body">
+
                             <h5>{{ $item->nama_tenda }}</h5>
+
                             <p>{{ $item->deskripsi }}</p>
 
                             <p class="fw-bold text-success">
@@ -473,19 +524,23 @@
                                 Rp{{ number_format($item->harga_sewa, 0, ',', '.') }}
                             </p>
 
-                            <p>Stok: {{ $item->jumlah_stok }} unit</p>
+                            <p>
+                                Stok: {{ $item->jumlah_stok }} unit
+                            </p>
 
                             <span class="badge bg-success">
                                 {{ ucfirst($item->status) }}
                             </span>
-                        </div>
 
+                        </div>
                     </div>
                 </div>
 
             @empty
 
-                <p class="text-center">Belum ada informasi tenda.</p>
+                <p class="text-center">
+                    Belum ada informasi tenda.
+                </p>
 
             @endforelse
 
@@ -497,7 +552,9 @@
 <section class="py-5 bg-light" id="galeri">
     <div class="container">
 
-        <h2 class="section-title text-center">Galeri Bukit Tirosoe</h2>
+        <h2 class="section-title text-center">
+            Galeri Bukit Tirosoe
+        </h2>
 
         <div class="row g-4">
 
@@ -512,16 +569,20 @@
                         @endif
 
                         <div class="card-body">
-                            <h5>{{ $item->judul }}</h5>
-                            <p>{{ $item->deskripsi }}</p>
-                        </div>
 
+                            <h5>{{ $item->judul }}</h5>
+
+                            <p>{{ $item->deskripsi }}</p>
+
+                        </div>
                     </div>
                 </div>
 
             @empty
 
-                <p class="text-center">Belum ada foto galeri.</p>
+                <p class="text-center">
+                    Belum ada foto galeri.
+                </p>
 
             @endforelse
 
@@ -533,7 +594,9 @@
 <footer>
     <div class="container">
 
-        <h5 class="fw-bold">Bukit Tirosoe</h5>
+        <h5 class="fw-bold">
+            Bukit Tirosoe
+        </h5>
 
         <p class="mb-1">
             Desa Baebunta, Kecamatan Baebunta,
@@ -545,27 +608,38 @@
         </p>
 
         <p class="mb-2">
+
             WhatsApp:
+
             <a href="https://wa.me/6281218987121"
                class="text-white fw-bold text-decoration-none"
                target="_blank">
+
                 0812-1898-7121
+
             </a>
+
         </p>
 
         <p class="mb-0">
+
             Instagram:
+
             <a href="https://www.instagram.com/tirosoe_official/"
                class="text-white fw-bold text-decoration-none"
                target="_blank">
+
                 @tirosoe_official
+
             </a>
+
         </p>
 
         <hr class="border-white">
 
         <small>
-            &copy; {{ date('Y') }} Bukit Tirosoe. Semua Hak Dilindungi.
+            &copy; {{ date('Y') }} Bukit Tirosoe.
+            Semua Hak Dilindungi.
         </small>
 
     </div>

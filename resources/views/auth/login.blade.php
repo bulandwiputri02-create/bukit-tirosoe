@@ -69,44 +69,85 @@
 
     <div class="logo">🌿</div>
 
-    <h3 class="text-center mt-3 fw-bold">Bukit Tirosoe</h3>
+    <h3 class="text-center mt-3 fw-bold">
+        Bukit Tirosoe
+    </h3>
 
     <p class="text-center text-muted mb-4">
         Silakan login sebagai Admin atau Pengunjung
     </p>
 
+    <!-- NOTIFIKASI BERHASIL LOGOUT -->
+    @if (session('success'))
+        <div class="alert alert-success alert-dismissible fade show"
+             role="alert">
+
+            {{ session('success') }}
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Tutup">
+            </button>
+
+        </div>
+    @endif
+
+    <!-- NOTIFIKASI KESALAHAN VALIDASI -->
     @if ($errors->any())
-        <div class="alert alert-danger">
+        <div class="alert alert-danger alert-dismissible fade show"
+             role="alert">
+
             {{ $errors->first() }}
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Tutup">
+            </button>
+
         </div>
     @endif
 
+    <!-- NOTIFIKASI ERROR -->
     @if (session('error'))
-        <div class="alert alert-danger">
+        <div class="alert alert-danger alert-dismissible fade show"
+             role="alert">
+
             {{ session('error') }}
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Tutup">
+            </button>
+
         </div>
     @endif
 
+    <!-- FORM LOGIN -->
     <form action="{{ route('login.process') }}" method="POST">
         @csrf
 
         <div class="mb-3">
             <label class="form-label">Email</label>
+
             <input type="email"
-                name="email"
-                class="form-control"
-                placeholder="Masukkan email"
-                value="{{ old('email') }}"
-                required>
+                   name="email"
+                   class="form-control"
+                   placeholder="Masukkan email"
+                   value="{{ old('email') }}"
+                   required>
         </div>
 
         <div class="mb-4">
             <label class="form-label">Password</label>
+
             <input type="password"
-                name="password"
-                class="form-control"
-                placeholder="Masukkan password"
-                required>
+                   name="password"
+                   class="form-control"
+                   placeholder="Masukkan password"
+                   required>
         </div>
 
         <button type="submit" class="btn btn-login w-100">
@@ -114,26 +155,35 @@
         </button>
     </form>
 
+    <!-- DAFTAR AKUN -->
     <div class="text-center mt-4">
+
         <p class="text-muted mb-2">
             Belum memiliki akun pengunjung?
         </p>
+
         <a href="{{ route('register') }}">
             Daftar Akun Pengunjung
         </a>
+
     </div>
 
+    <!-- KEMBALI KE BERANDA -->
     <div class="text-center mt-3">
+
         <a href="{{ route('home') }}" class="text-muted">
             Kembali ke Beranda
         </a>
+
     </div>
 
     <p class="text-center text-muted mt-4 mb-0">
-        &copy; 2026 Bukit Tirosoe
+        &copy; {{ date('Y') }} Bukit Tirosoe
     </p>
 
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>
